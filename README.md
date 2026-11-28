@@ -36,9 +36,10 @@ cross-validation grouped by subject over 7,884 clips and 101 subjects.
 
 ## Result 1: the cheap pipeline does not lose accuracy
 
-Four-class Confusion, balanced accuracy:
+Four-class Confusion, balanced accuracy (mean ± standard error; for MiniRocket the SE is the SD over
+five folds divided by √5, for the comparator the SD over three seeds divided by √3):
 
-| Model | Balanced accuracy | Protocol |
+| Model | Balanced accuracy (mean ± SE) | Protocol |
 |---|---:|---|
 | MiniRocket + ridge, 29 channels | 0.3177 ± 0.0121 | 5-fold subject CV, 7,884 clips |
 | EfficientNetB0 + BiGRU | 0.3108 ± 0.0053 | official test split, 1,728 clips, 3 seeds |
@@ -53,7 +54,7 @@ The protocols differ (cross-validation against a single split, 7,884 clips again
 so this tie is indicative rather than strictly like-for-like. Running the end-to-end model
 under the same subject-level cross-validation is the obvious fix and has not been done.
 
-On the binary task (confused against not confused) MiniRocket reaches 0.5735 ± 0.0102
+On the binary task (confused against not confused) MiniRocket reaches 0.5735 ± 0.0102 (mean ± SE)
 against a chance level of 0.5, about seven standard errors above chance. **There is no
 comparator for the binary task.** The end-to-end model was only ever trained as a four-way
 classifier.
@@ -127,7 +128,7 @@ quarter resolution. Downsampling is followed by upsampling back to 640 x 480, so
 pixel size and the detector's working conditions are unchanged and only the information
 content falls.
 
-Binary balanced accuracy:
+Binary balanced accuracy, mean ± SD over five folds:
 
 | Effective face | Level | All 29 | AU 24 | Pose 3 |
 |---|---|---:|---:|---:|
@@ -212,7 +213,7 @@ scripts/
                      out-of-fold prediction dumps
   04_diagnostics/    missingness audit, face-size measurement, mixed-model analysis
 results/             run logs and result tables for every experiment above
-docs/                literature notes, manuscript drafts, project plan
+docs/                literature notes
 ```
 
 Scripts run on UNC's Longleaf cluster under Slurm. Extraction uses a 100-task job array and

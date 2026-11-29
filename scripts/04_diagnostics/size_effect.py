@@ -1,7 +1,8 @@
+import os
 import numpy as np, pandas as pd
 import statsmodels.api as sm
 
-ROOT = "/work/users/z/i/zixinl/Emotion"
+ROOT = os.environ.get("PROJECT_ROOT", ".")
 P = pd.read_csv(f"{ROOT}/align_check/oof_preds.csv",     dtype={'clip': str, 'subj': str})
 S = pd.read_csv(f"{ROOT}/align_check/face_size_all.csv", dtype={'clip': str, 'subj': str})
 D = P.merge(S[['clip', 'w', 'h', 'area']], on='clip', how='inner')

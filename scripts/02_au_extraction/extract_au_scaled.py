@@ -2,7 +2,7 @@ import os, shutil, subprocess
 import pandas as pd
 import libreface
 
-ROOT  = "/work/users/z/i/zixinl/Emotion"
+ROOT  = os.environ.get("PROJECT_ROOT", ".")
 SCALE = int(os.environ["SCALE"])
 OUT   = f"{ROOT}/au_out/csv_s{SCALE}"
 TMPR  = f"{ROOT}/au_out/tmp_s{SCALE}"

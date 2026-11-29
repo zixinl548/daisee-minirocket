@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from sktime.transformations.panel.rocket import MiniRocketMultivariate
 from sklearn.linear_model import RidgeClassifierCV
@@ -5,7 +6,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score,
                              f1_score, cohen_kappa_score, confusion_matrix)
 
-R = "/work/users/z/i/zixinl/Emotion/au_out/arrays"
+R = os.path.join(os.environ.get("PROJECT_ROOT", "."), "au_out/arrays")
 ALPHAS = np.logspace(-3, 3, 10)
 CH = open(f"{R}/channels.txt").read().split()
 

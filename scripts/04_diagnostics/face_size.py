@@ -3,7 +3,7 @@ import numpy as np, pandas as pd
 from PIL import Image
 import mediapipe as mp
 
-ROOT = "/work/users/z/i/zixinl/Emotion"
+ROOT = os.environ.get("PROJECT_ROOT", ".")
 OUT  = f"{ROOT}/align_check/size"
 os.makedirs(OUT, exist_ok=True)
 task  = int(os.environ.get("SLURM_ARRAY_TASK_ID", "0"))

@@ -1,10 +1,11 @@
+import os
 import numpy as np, pandas as pd
 from sktime.transformations.panel.rocket import MiniRocketMultivariate
 from sklearn.linear_model import RidgeClassifierCV
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import balanced_accuracy_score
 
-R = "/work/users/z/i/zixinl/Emotion/au_out/arrays_scale"
+R = os.path.join(os.environ.get("PROJECT_ROOT", "."), "au_out/arrays_scale")
 ALPHAS = np.logspace(-3, 3, 10)
 CH = open(f"{R}/channels.txt").read().split()
 K  = pd.read_csv(f"{R}/clips.csv", dtype={'clip': str})

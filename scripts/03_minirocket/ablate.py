@@ -1,10 +1,11 @@
+import os
 import numpy as np
 from sktime.transformations.panel.rocket import MiniRocket
 from sklearn.linear_model import RidgeClassifierCV
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score,
                              f1_score, confusion_matrix)
 
-R  = "/work/users/z/i/zixinl/Emotion/au_out/arrays"
+R  = os.path.join(os.environ.get("PROJECT_ROOT", "."), "au_out/arrays")
 CH = open(f"{R}/channels.txt").read().split()
 Xtr = np.concatenate([np.load(f"{R}/X_train.npy"), np.load(f"{R}/X_val.npy")])
 ytr = np.concatenate([np.load(f"{R}/y_train.npy"), np.load(f"{R}/y_val.npy")])

@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 
-ROOT = "/work/users/z/i/zixinl/Emotion"
+ROOT = os.environ.get("PROJECT_ROOT", ".")
 vids = {os.path.basename(l.strip())[:-4]
         for l in open(f"{ROOT}/au_out/videos.txt") if l.strip()}
 csvs = {f[:-4] for f in os.listdir(f"{ROOT}/au_out/csv") if f.endswith('.csv')}

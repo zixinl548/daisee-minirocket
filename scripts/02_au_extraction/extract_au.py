@@ -2,7 +2,7 @@ import sys, os, shutil
 import pandas as pd
 import libreface
 
-ROOT = "/work/users/z/i/zixinl/Emotion"
+ROOT = os.environ.get("PROJECT_ROOT", ".")
 OUT  = f"{ROOT}/au_out/csv"
 task  = int(os.environ.get("SLURM_ARRAY_TASK_ID", "0"))
 ntask = int(os.environ.get("NTASKS", "1"))

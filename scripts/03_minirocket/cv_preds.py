@@ -1,10 +1,11 @@
+import os
 import numpy as np, pandas as pd
 from sktime.transformations.panel.rocket import MiniRocketMultivariate
 from sklearn.linear_model import RidgeClassifierCV
 from sklearn.model_selection import StratifiedGroupKFold
 
-R   = "/work/users/z/i/zixinl/Emotion/au_out/arrays"
-OUT = "/work/users/z/i/zixinl/Emotion/align_check"
+R   = os.path.join(os.environ.get("PROJECT_ROOT", "."), "au_out/arrays")
+OUT = os.path.join(os.environ.get("PROJECT_ROOT", "."), "align_check")
 ALPHAS = np.logspace(-3, 3, 10)
 CH = open(f"{R}/channels.txt").read().split()
 

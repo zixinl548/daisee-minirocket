@@ -32,7 +32,9 @@ split (1,728 clips), three seeds. Documented in `scripts/01_end_to_end/README.md
 
 **Proposed pipeline.** LibreFace extracts 29 channels per frame. MiniRocket turns each
 clip into about 10,000 features, and a ridge classifier sits on top. Evaluated by five-fold
-cross-validation grouped by subject over 7,884 clips and 101 subjects.
+cross-validation grouped by subject over 7,884 clips and 101 subjects. DAiSEE has 9,068
+clips from 112 subjects; 7,884 clips from 101 subjects have both usable video and extracted
+AU features (missing and corrupt files are described under Known limitations).
 
 ## Result 1: the cheap pipeline does not lose accuracy
 
@@ -216,7 +218,8 @@ results/             run logs and result tables for every experiment above
 docs/                literature notes (Note0_Index.md summarises them), project plan
 ```
 
-Scripts run on UNC's Longleaf cluster under Slurm. Extraction uses a 100-task job array and
+Scripts run on UNC's Longleaf cluster under Slurm. Set `PROJECT_ROOT` to the folder that holds
+the DAiSEE data (or submit jobs from that folder). Extraction uses a 100-task job array and
 is resumable: it skips clips whose output already exists, so a failed or timed-out task can
 be resubmitted directly.
 

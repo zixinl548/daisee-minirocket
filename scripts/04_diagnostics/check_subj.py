@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 
-ROOT = "/work/users/z/i/zixinl/Emotion"
+ROOT = os.environ.get("PROJECT_ROOT", ".")
 
 paths = {}
 for l in open(f"{ROOT}/au_out/videos.txt"):

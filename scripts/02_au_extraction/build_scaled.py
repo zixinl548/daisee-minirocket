@@ -1,7 +1,7 @@
 import os
 import numpy as np, pandas as pd
 
-ROOT, T = "/work/users/z/i/zixinl/Emotion", 300
+ROOT, T = os.environ.get("PROJECT_ROOT", "."), 300
 SRC = {'orig': f"{ROOT}/au_out/csv",   's1': f"{ROOT}/au_out/csv_s1",
        's2':   f"{ROOT}/au_out/csv_s2", 's4': f"{ROOT}/au_out/csv_s4"}
 

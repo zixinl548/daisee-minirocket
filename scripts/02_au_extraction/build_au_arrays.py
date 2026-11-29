@@ -1,7 +1,7 @@
 import os
 import numpy as np, pandas as pd
 
-ROOT = "/work/users/z/i/zixinl/Emotion"
+ROOT = os.environ.get("PROJECT_ROOT", ".")
 CSV, OUT, T = f"{ROOT}/au_out/csv", f"{ROOT}/au_out/arrays", 300
 
 INT = ['au_1_intensity','au_2_intensity','au_4_intensity','au_5_intensity',

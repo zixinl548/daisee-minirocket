@@ -204,6 +204,8 @@ The note extrapolated from MosquitoSound to "roughly a minute and a half" for th
 
 ### What stands
 
-The speed claim, the mechanism analysis, the shift-invariance property and the recommendation to use MiniRocket as a serious fast baseline all stand. On this dataset it reaches balanced accuracy 0.5735 ± 0.0102 (SE) on binary confusion detection against a published CNN+GRU at 0.578 ± 0.014, and 0.3177 ± 0.0121 on four-class against 0.311 ± 0.009. Both ties, from three to twenty-nine numbers per frame instead of 640 × 480 × 3.
+The speed claim, the mechanism analysis, the shift-invariance property and the recommendation to use MiniRocket as a serious fast baseline all stand. On four-class Confusion it reaches balanced accuracy 0.3177 ± 0.0121 (SE) against our own EfficientNetB0 + BiGRU comparator at 0.311 ± 0.009 over three seeds, a tie, from three to twenty-nine numbers per frame instead of 640 × 480 × 3. The two estimates come from different protocols, five-fold subject-level CV over 7,884 clips against a single official test split of 1,728, so the tie is indicative rather than like-for-like.
+
+On binary Confusion MiniRocket reaches 0.5735 ± 0.0102 (SE) against a chance level of 0.5. **There is no comparator number for the binary task**: the end-to-end model was only ever trained as a four-way classifier, and `results.csv` contains no binary run. An earlier draft of this note cited a binary comparator of 0.578 ± 0.014. That figure has no source and has been removed.
 
 What does not stand is the instruction to settle the multivariate question before starting. The right move was to run the cheap thing first and let the data decide, which is what the note itself says MiniRocket is for.

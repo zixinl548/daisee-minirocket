@@ -81,6 +81,10 @@ Five-fold subject-level cross-validation, binary balanced accuracy, mean ± SD o
 
 Divide each SD by the square root of five for the standard error.
 
+![Channel ablation: head pose alone matches all 29 channels](figures/ablation.png)
+
+*Drawn from the table above by `figures/make_ablation_figure.py`.*
+
 Deleting all 24 action unit channels costs 0.0023 balanced accuracy, about one fifth of a
 standard error. Three head-pose channels are statistically indistinguishable from all 29
 (difference 0.0108 against a difference standard error of 0.013). On the four-class task,
@@ -218,7 +222,7 @@ results/             run logs and result tables for every experiment above
 docs/                literature notes (Note0_Index.md summarises them)
 ```
 
-Scripts run on UNC's Longleaf cluster under Slurm. Set `PROJECT_ROOT` to the folder that holds
+Python dependencies are listed in `requirements.txt`. Scripts run on UNC's Longleaf cluster under Slurm. Set `PROJECT_ROOT` to the folder that holds
 the DAiSEE data (or submit jobs from that folder). Extraction uses a 100-task job array and
 is resumable: it skips clips whose output already exists, so a failed or timed-out task can
 be resubmitted directly.

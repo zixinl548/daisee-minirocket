@@ -213,7 +213,7 @@ scripts/
                      out-of-fold prediction dumps
   04_diagnostics/    missingness audit, face-size measurement, mixed-model analysis
 results/             run logs and result tables for every experiment above
-docs/                literature notes (Note0_Index.md summarises them), manuscript drafts, project plan
+docs/                literature notes (Note0_Index.md summarises them), project plan
 ```
 
 Scripts run on UNC's Longleaf cluster under Slurm. Extraction uses a 100-task job array and
